@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+.ipynb_checkpoints/
+
+# Datasets and generated artifacts
+datasets/
+data/
+*.pt
+*.pth
+*.onnx
+*.engine
+runs/
+outputs/
+wandb/
+
+# Kaggle credentials
+kaggle.json
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
