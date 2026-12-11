@@ -1,0 +1,17 @@
+# IMPORTANT:
+# 1) Update path to the processed dataset folder in Google Drive.
+# 2) Ensure image and label folders follow the YOLO directory convention.
+# 3) Confirm that annotation class IDs have been converted to 0,1,2,3.
+# Do not use this configuration for training until the dataset audit is complete.
+
+path: /content/drive/MyDrive/RDD2022_Project/Processed
+train: images/train
+val: images/val
+# Include only if a labelled test split exists:
+# test: images/test
+
+names:
+  0: D00
+  1: D10
+  2: D20
+  3: D40
