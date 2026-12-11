@@ -1,63 +1,107 @@
 # Road Damage Detection and Classification (RDD2022)
 
-A university Deep Learning project that uses YOLO object detection to locate road damage and classify it into four categories:
+A university Deep Learning project using YOLO object detection to locate road damage and classify it into four categories:
 
-- D00 — Longitudinal cracks
-- D10 — Transverse cracks
-- D20 — Alligator cracks
-- D40 — Potholes
+- **D00** — Longitudinal cracks
+- **D10** — Transverse cracks
+- **D20** — Alligator cracks
+- **D40** — Potholes
+
+## Team workspace — start here
+
+Each member has a separate branch and a notebook ready to open in Google Colab. Open only your assigned notebook and work on your own branch.
+
+| Member | Responsibility | Branch | Open notebook in Colab |
+|---|---|---|---|
+| **Farouq Omar** | YOLO model, transfer learning, training experiments, final prediction demo | `feature/yolo-training` | [Open YOLO Training](https://colab.research.google.com/github/FarouqOmar8/Road-Damage-Detection/blob/feature/yolo-training/notebooks/03_yolo_training.ipynb) |
+| **Sewar Hussain Alomoush** | Dataset inspection, annotation checks, preprocessing, and data splits | `feature/data-preparation` | [Open Dataset Preparation](https://colab.research.google.com/github/FarouqOmar8/Road-Damage-Detection/blob/feature/data-preparation/notebooks/01_dataset_preparation.ipynb) |
+| **Baker Qaies Bker AbuRasAlmadani** | Data augmentation experiments and before/after visualizations | `feature/augmentation-study` | [Open Augmentation Study](https://colab.research.google.com/github/FarouqOmar8/Road-Damage-Detection/blob/feature/augmentation-study/notebooks/02_augmentation_study.ipynb) |
+| **Mohammad Qalawi** | Model evaluation, metrics, confusion matrix, and error analysis | `feature/model-evaluation` | [Open Model Evaluation](https://colab.research.google.com/github/FarouqOmar8/Road-Damage-Detection/blob/feature/model-evaluation/notebooks/04_model_evaluation.ipynb) |
+
+### How each member should work
+
+1. Accept the GitHub collaborator invitation.
+2. Sign in to GitHub and Google Colab using the account that has access to this private repository.
+3. Open the Colab link in the table for your name.
+4. Connect Google Drive when the notebook asks.
+5. Work only in your assigned notebook and branch.
+6. When ready, use **File → Save a copy in GitHub**. Choose this repository and your assigned branch. Keep the notebook path and filename unchanged.
+7. Tell the team what you completed and what is ready for review.
+
+**Important:** Colab runtimes are separate for each member. Google Drive is where the shared dataset and large model files live; GitHub is where code and notebooks are version-controlled. A notebook link does not share a running GPU session.
 
 ## Team responsibilities
 
-| Member | Main responsibility | Notebook |
-|---|---|---|
-| Farouq Omar | YOLO model, transfer learning, training experiments, and prediction demo | `03_yolo_training.ipynb` |
-| Sewar Hussain Alomoush | Dataset inspection, annotation validation, preprocessing, and data splitting | `01_dataset_preparation.ipynb` |
-| Baker Qaies Bker AbuRasAlmadani | Data augmentation experiments and visual comparisons | `02_augmentation_study.ipynb` |
-| Mohammad Qalawi | Evaluation metrics, confusion matrix, and error analysis | `04_model_evaluation.ipynb` |
+### Farouq Omar — Model development
+- Select and configure the YOLO detector.
+- Run baseline training using verified data.
+- Run a controlled experiment using the augmentation selected by Baker.
+- Record model version, settings, and training results.
+- Save best model weights to the shared Google Drive.
+- Build the final prediction demo.
 
-## Tools
+### Sewar Hussain Alomoush — Dataset preparation
+- Inspect the actual RDD2022 folder structure and image/annotation counts.
+- Identify the annotation format and verify class IDs.
+- Check missing images, missing labels, and invalid bounding boxes.
+- Prepare reproducible train/validation splits.
+- Convert labels to YOLO format only if required.
+- Verify the final `data.yaml` and sample bounding boxes.
 
-- **Google Colab:** run notebooks and GPU training.
-- **Google Drive:** store the dataset, processed data, and large model weights.
-- **GitHub:** version control for code, notebooks, configuration, documentation, and small result images.
+### Baker Qaies Bker AbuRasAlmadani — Data augmentation
+- Test brightness, contrast, HSV, horizontal flip, scaling, translation, and conservative rotation.
+- Inspect original and augmented images side by side.
+- Confirm bounding boxes remain aligned after geometric transformations.
+- Recommend a small, realistic augmentation setup for training.
+- Do not augment validation or test images.
+
+### Mohammad Qalawi — Evaluation
+- Evaluate baseline and improved models on the same labelled split.
+- Report actual Precision, Recall, F1-score, mAP@50, and mAP@50–95.
+- Generate confusion matrix and precision-recall plots where supported.
+- Inspect false positives and false negatives.
+- Compare results without assuming augmentation improves performance.
+
+## Work order
+
+1. Sewar verifies the dataset, labels, class mapping, and splits.
+2. Baker tests augmentation on verified training samples.
+3. Farouq runs baseline and improved YOLO experiments.
+4. Mohammad evaluates both checkpoints on the same validation split.
+5. Everyone contributes their own results to the final report.
 
 ## Repository layout
 
 ```text
-notebooks/   Team notebooks, one per workstream
-src/         Reusable Python modules
-configs/     Dataset and augmentation configuration
-docs/        Team plan and getting-started guide
-.github/     Pull request template
+notebooks/
+  01_dataset_preparation.ipynb
+  02_augmentation_study.ipynb
+  03_yolo_training.ipynb
+  04_model_evaluation.ipynb
+src/
+configs/
+docs/
+README.md
+requirements.txt
 ```
-
-## Important dataset checks
-
-Before training, inspect the exact RDD2022 copy and verify:
-
-1. Folder structure and available image files.
-2. Annotation format and class IDs.
-3. Bounding-box validity and image/label matching.
-4. Which splits have ground-truth labels.
-
-Do not assume that annotations are already in YOLO format. Do not use an unlabelled test split to calculate metrics.
-
-## Experiment plan
-
-1. Prepare and validate the dataset.
-2. Run a baseline YOLO training experiment.
-3. Select suitable augmentation based on visual checks.
-4. Run an improved experiment using the selected augmentation.
-5. Compare both experiments on the same held-out validation data.
-6. Demonstrate predictions on unseen road images.
-
-Use the same data split and evaluation settings when comparing experiments. Do not apply augmentation to validation or test data.
 
 ## Data and model storage
 
-Do **not** commit the full RDD2022 dataset, large model weights (`.pt`, `.pth`), credentials, Kaggle API tokens, or private Drive links. Keep large assets in the team's shared Google Drive folder. Commit only small, approved visual results.
+- Keep the original and processed RDD2022 data in the team's shared Google Drive.
+- Keep large model weights such as `best.pt` in Google Drive.
+- Do not commit datasets, large weights, credentials, Kaggle API tokens, or passwords to GitHub.
+- Commit code, notebooks, configuration files, documentation, and small approved result figures only.
 
-## Getting started
+## Important technical rules
 
-Read [START_HERE_AR.md](docs/START_HERE_AR.md) and [TEAM_WORK_PLAN.md](docs/TEAM_WORK_PLAN.md) before editing the notebooks.
+- Inspect the actual RDD2022 copy before assuming its annotation format.
+- Do not train until class IDs and bounding boxes are verified.
+- Do not apply data augmentation to validation or test data.
+- Keep the same data split when comparing experiments.
+- Do not add Dropout blindly to a YOLO detector; choose regularization techniques supported by the selected detection architecture and verify their effect experimentally.
+
+## Detailed instructions
+
+- [Arabic getting-started guide](docs/START_HERE_AR.md)
+- [Detailed team work plan](docs/TEAM_WORK_PLAN.md)
+- [Pull request checklist](.github/pull_request_template.md)
