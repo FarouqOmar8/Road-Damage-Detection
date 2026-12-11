@@ -1,0 +1,17 @@
+# Initial experiment plan only. Final values must be chosen after visual inspection.
+# Augmentation applies to the training split only.
+# Keep validation and test images unchanged.
+
+augmentation_plan:
+  hsv: inspect_and_tune
+  horizontal_flip: compare
+  scale: compare
+  translate: compare
+  degrees: conservative_rotation
+  mosaic: compare
+  mixup: optional
+
+checks:
+  - Verify boxes stay aligned after every geometric transformation.
+  - Do not use vertical flip by default for road scenes.
+  - Compare baseline and augmented models on the same validation split.
