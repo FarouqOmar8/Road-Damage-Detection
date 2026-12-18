@@ -1,11 +1,10 @@
 # Road Damage Detection and Classification (RDD2022)
 
-A university Deep Learning project using YOLO object detection to locate road damage and classify it into four categories:
+A university Deep Learning project using YOLO object detection to locate and classify road damage into the three classes provided by the current dataset:
 
-- **D00** — Longitudinal cracks
-- **D10** — Transverse cracks
-- **D20** — Alligator cracks
-- **D40** — Potholes
+- **0 — Pothole**
+- **1 — Crack**
+- **2 — Manhole**
 
 ## Team workspace — start here
 
