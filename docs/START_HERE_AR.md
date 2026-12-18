@@ -12,10 +12,11 @@
 - GitHub لحفظ الكود والـ Notebooks والإعدادات والتوثيق.
 
 ## قبل التدريب
-1. سوار تفحص بنية RDD2022 وملفات الـ Annotations.
-2. نتأكد من Class IDs وصحة الـ Bounding Boxes.
-3. نحدد Train وValidation، ونستخدم Test فقط إذا كانت تسمياته متوفرة.
-4. لا نبدأ التدريب قبل تحديث `configs/data.yaml` بالمسارات الصحيحة.
+1. ارفع ملفات Train وValidation وTest إلى مجلد Google Drive المشترك، وافك ضغطها داخل جذر `RDD2022_Project`.
+2. شارك المجلد مع حسابات أعضاء الفريق، واجعل كل عضو يضيف Shortcut إلى My Drive.
+3. شغّل Notebook رقم 01 للتحقق من الصور والـ YOLO Labels وثبات تقسيم Train/Validation/Test.
+4. استخدم `configs/data.yaml` كما هو، ولا تُعد تقسيم الصور عشوائيًا.
+5. لا تطبق Data Augmentation على Validation أو Test.
 
 ## ملفات العمل
 | الملف | المسؤول |
