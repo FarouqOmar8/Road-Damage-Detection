@@ -6,6 +6,10 @@ A university Deep Learning project using YOLO object detection to locate and cla
 - **1 — Crack**
 - **2 — Manhole**
 
+## Dataset setup
+
+The current dataset has three classes: `0=Pothole`, `1=Crack`, and `2=Manhole`. The processed Train/Validation/Test splits are stored in the team's shared Google Drive folder, not in GitHub. Follow [the shared Google Drive and Colab setup guide](docs/DATASET_COLAB_SETUP.md) before running the notebooks.
+
 ## Team workspace — start here
 
 Each member has a separate branch and a notebook ready to open in Google Colab. Open only your assigned notebook and work on your own branch.
