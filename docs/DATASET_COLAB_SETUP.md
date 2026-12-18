@@ -19,7 +19,7 @@ Images were assigned by capture session, not randomly by individual frame. Times
 | Validation | 282 | 14.0% |
 | Test | 359 | 17.9% |
 
-See `Processed/split_manifest.csv` for the exact image assignment and `Processed/class_distribution.csv` for instance counts.
+See `Processed/split_manifest.csv` for the exact image assignment and `Processed/class_distribution.csv` for instance counts. One zero-height YOLO box was excluded from the prepared labels. The original polygon labels contain 45 rows with out-of-range coordinates (92 coordinate values total); use the prepared YOLO labels unless the raw polygons have been reviewed.
 
 ## Google Drive folder
 
@@ -51,14 +51,30 @@ RDD2022_Project/
 
 Share the `RDD2022_Project` Drive folder with each collaborator's Google account as Editor. Each collaborator should open Shared with me and add a shortcut to My Drive. GitHub repository visibility does not grant access to Google Drive.
 
-## Colab bootstrap cell
+Upload the four ZIP files into this folder. Then, from Colab, mount Drive and extract every archive into the same project root (not into `Processed`).
+
+## Extract and connect in Colab
 
 ```python
 from google.colab import drive
 drive.mount('/content/drive')
 
 from pathlib import Path
+from zipfile import ZipFile
 PROJECT_DIR = Path('/content/drive/MyDrive/RDD2022_Project')
+ZIP_NAMES = [
+    'RDD2022_Train.zip',
+    'RDD2022_Val.zip',
+    'RDD2022_Test.zip',
+    'RDD2022_Setup_and_Metadata.zip',
+]
+for name in ZIP_NAMES:
+    zip_path = PROJECT_DIR / name
+    if not zip_path.exists():
+        raise FileNotFoundError(f'Upload {name} to {PROJECT_DIR} first')
+    with ZipFile(zip_path) as archive:
+        archive.extractall(PROJECT_DIR)
+
 DATA_YAML = PROJECT_DIR / 'configs' / 'data.yaml'
 assert DATA_YAML.exists(), f'Missing: {DATA_YAML}'
 ```
